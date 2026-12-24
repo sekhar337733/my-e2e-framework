@@ -1,24 +1,16 @@
-import{test, expect} from '@playwright/test';
 import{ env } from '../src/config/env';
-import{ Loginpage } from '../src/pages/Loginpage';
-import{ Homepage } from '../src/pages/Homepage';
+import{ test, expect} from '../src/fixtures'
 import { TIMEOUT } from 'node:dns';
 
-let loginpage: Loginpage;
-let homepage: Homepage;
-
-test.beforeEach(async ({page}) =>{
-    loginpage = new Loginpage(page);
-    homepage = new Homepage(page);
-
+test.beforeEach(async ({loginpage}) =>{
     await loginpage.navigateToURL();
     await loginpage.loginwithvalidCredantials(env.adminUser, env.adminPass);
 });
 
-test('home page opens after login @smoke', async ({page}) => {
+test('home page opens after login @smoke', async ({homepage}) => {
     await expect(homepage.search).toBeVisible({timeout:30_000});
 });
 
-test('side menus details @smoke', async ({page}) => {
+test('side menus details @smoke', async ({homepage}) => {
     await homepage.sideMenuCountandNames();
 });
