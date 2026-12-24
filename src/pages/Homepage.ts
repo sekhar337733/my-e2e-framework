@@ -12,7 +12,7 @@ export class Homepage{
 
    constructor(page: Page){
         this.page=page;
-        this.search = this.page.locator('xpath=//input[@class="oxd-input oxd-input--active"]')
+        this.search = this.page.locator('xpath=//input[@placeholder="Search"]')
         this.sidemenu_Xpath = this.page.locator('xpath=//nav[@role="navigation"]/div//li/a')
         this.sidemenu_Item = this.page.locator('a.oxd-main-menu-item')
         this.sidemenu_Name = this.page.locator('span.oxd-main-menu-item--name')
