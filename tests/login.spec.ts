@@ -1,10 +1,7 @@
-import{test, Expect, expect} from '@playwright/test'
+import{test,expect} from '../src/fixtures'
 import{env} from '../src/config/env'
-import {Loginpage} from '../src/pages/Loginpage';
 
-test('Admin can login @smoke', async ({page}) => {
-  const loginpage = new Loginpage(page);
-
+test('Admin can login @smoke', async ({page, loginpage}) => {
   await loginpage.navigateToURL();
 
   await expect(await loginpage.getpagelogopath()).toBeVisible()
