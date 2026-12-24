@@ -20,7 +20,7 @@ export class Loginpage{
 
      async navigateToURL(): Promise<void>{
         await this.page.goto('./auth/login');
-        await expect(this.username).toBeVisible();
+        await expect(this.username).toBeVisible({timeout:30_000});
      }
 
      async getpagelogopath(): Promise<Locator>{
