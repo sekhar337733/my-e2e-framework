@@ -19,6 +19,19 @@ export default defineConfig({
     navigationTimeout: 30_000,
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-  ],
+  {
+    name: 'chromium',
+    testIgnore: /.*\.setup\.ts/,
+    dependencies: ['setup'],                                // run setup first
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: 'playwright/.auth/admin.json',          // start every test logged in
+    },
+  },
+  {
+    name: 'setup',
+    testMatch: /.*\.setup\.ts/,                             // only the setup file
+    use: { ...devices['Desktop Chrome'] },
+  },
+],
 });
