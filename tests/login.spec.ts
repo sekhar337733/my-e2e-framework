@@ -1,6 +1,8 @@
 import{test,expect} from '../src/fixtures'
 import{env} from '../src/config/env'
 
+test.use({ storageState: { cookies: [], origins: [] } });   // empty session = logged out
+
 test('Admin can login @smoke', async ({page, loginpage}) => {
   await loginpage.navigateToURL();
 

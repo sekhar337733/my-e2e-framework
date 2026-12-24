@@ -2,9 +2,9 @@ import{ env } from '../src/config/env';
 import{ test, expect} from '../src/fixtures'
 import { TIMEOUT } from 'node:dns';
 
-test.beforeEach(async ({loginpage}) =>{
-    await loginpage.navigateToURL();
-    await loginpage.loginwithvalidCredantials(env.adminUser, env.adminPass);
+test.beforeEach(async ({page}) =>{
+  await page.goto('./dashboard/index');                       // already logged in, so just open it
+  await expect(page).toHaveURL(/dashboard/, { timeout: 30_000 });
 });
 
 test('home page opens after login @smoke', async ({homepage}) => {
