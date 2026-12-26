@@ -14,4 +14,8 @@ export const env = {
   adminUser: read('ORANGEHRM_USER', 'Admin'),
   adminPass: read('ORANGEHRM_PASS', 'admin123'),
   ci: !!process.env.CI,
+
+  bookerUrl:  withSlash(read('BOOKER_URL', 'https://restful-booker.herokuapp.com/')),
+  bookerUser: read('BOOKER_USER', 'admin'),
+  bookerPass: read('BOOKER_PASS', 'password123'),
 };

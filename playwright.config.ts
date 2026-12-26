@@ -18,20 +18,21 @@ export default defineConfig({
     actionTimeout: 30_000,
     navigationTimeout: 30_000,
   },
-  projects: [
-  {
-    name: 'chromium',
-    testIgnore: /.*\.setup\.ts/,
-    dependencies: ['setup'],                                // run setup first
-    use: {
-      ...devices['Desktop Chrome'],
-      storageState: 'playwright/.auth/admin.json',          // start every test logged in
+    projects: [
+    { name: 'setup', testMatch: /.*\.setup\.ts/ },
+    {
+      name: 'chromium',
+      testIgnore: [/.*\.setup\.ts/, /.*\.api\.spec\.ts/],      // ← UI project skips API tests
+      dependencies: ['setup'],
+      use: { ...devices['Desktop Chrome'], storageState: 'playwright/.auth/admin.json' },
     },
-  },
-  {
-    name: 'setup',
-    testMatch: /.*\.setup\.ts/,                             // only the setup file
-    use: { ...devices['Desktop Chrome'] },
-  },
-],
+    {
+      name: 'api',                                            // ← new
+      testMatch: /.*\.api\.spec\.ts/,
+      use: {
+        baseURL: env.bookerUrl,
+        extraHTTPHeaders: { Accept: 'application/json' },
+      },
+    },
+  ],
 });
