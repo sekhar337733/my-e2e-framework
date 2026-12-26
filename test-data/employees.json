@@ -1,0 +1,11 @@
+{
+  "positive": [
+    { "name": "simple name",      "firstName": "Ravi",       "lastName": "Kumar" },
+    { "name": "name with hyphen", "firstName": "Anne-Marie", "lastName": "OBrien" }
+  ],
+  "negative": [
+    { "name": "missing first name", "firstName": "",     "lastName": "Kumar", "errors": 1 },
+    { "name": "missing last name",  "firstName": "Ravi", "lastName": "",      "errors": 1 },
+    { "name": "both names missing", "firstName": "",     "lastName": "",      "errors": 2 }
+  ]
+}
