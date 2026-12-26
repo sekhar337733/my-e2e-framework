@@ -11,7 +11,7 @@ export class Loginpage{
 
      constructor(page: Page){
         this.page = page;
-        this.pagelogo = page.locator('.orangehrm-login-branding')
+        this.pagelogo= page.locator('.orangehrm-login-branding')
         this.loginfunname = page.locator('h5=Login');
         this.username = page.locator('css=input[name=username]');
         this.password = page.locator('css=input[name=password]')
