@@ -1,6 +1,10 @@
 import { test, expect } from '../src/fixtures';
-import employees from '../test-data/employees.json';
-import { uniqueId } from '../src/utils/test-data';
+import { env } from '../src/config/env';
+import { uniqueId, loadEmployees } from '../src/utils/test-data';
+
+
+
+const employees = loadEmployees(env.dataSource);
 
 test.describe('PIM - Add Employee', () => {
 
