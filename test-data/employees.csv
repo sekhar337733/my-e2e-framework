@@ -1,0 +1,6 @@
+type,name,firstName,lastName,errors
+positive,simple name,Ravi,Kumar,
+positive,name with hyphen,Anne-Marie,OBrien,
+negative,missing first name,,Kumar,1
+negative,missing last name,Ravi,,1
+negative,both names missing,,,2
