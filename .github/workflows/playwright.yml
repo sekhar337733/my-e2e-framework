@@ -25,6 +25,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --project=chromium --project=api
 
+      - name: Test summary              # ← here: same job, right after the tests
+        if: always()
+        run: node scripts/ci-summary.mjs
+
       # Downloadable report on every run (pull requests too)
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
@@ -40,6 +44,7 @@ jobs:
           path: playwright-report/
 
   publish-report:
+    
     needs: test
     # Publish even when tests fail: that's when you most need the report
     if: ${{ always() && github.event_name != 'pull_request' && needs.test.result != 'cancelled' }}
@@ -56,3 +61,5 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      

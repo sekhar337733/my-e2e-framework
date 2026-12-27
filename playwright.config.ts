@@ -9,7 +9,16 @@ export default defineConfig({
   workers: env.ci ? 1 : 2,
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  reporter: [['list'], ['html', { open: 'never' }]],
+    reporter: env.ci
+    ? [
+        ['github'],
+        ['html', { open: 'never' }],
+        ['json', { outputFile: 'test-results/results.json' }],
+      ]
+    : [
+        ['list'],
+        ['html', { open: 'on-failure' }],
+      ],
   use: {
     baseURL: env.baseUrl,
     trace: 'retain-on-failure',
