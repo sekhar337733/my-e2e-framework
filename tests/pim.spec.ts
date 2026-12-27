@@ -9,18 +9,23 @@ const employees = loadEmployees(env.dataSource);
 test.describe('PIM - Add Employee', () => {
 
   // ✅ Positive: add an employee, then find them by ID
-  for (const data of employees.positive) {
-    test(`add employee - ${data.name} @regression`, async ({ addEmployeePage, employeeListPage }) => {
+    for (const data of employees.positive) {
+    test(`add employee [${env.dataSource}] - ${data.name} @regression`, async ({ addEmployeePage, employeeListPage }) => {
       const id = uniqueId();
+      test.info().annotations.push({ type: 'employeeId', description: id });
 
-      await addEmployeePage.navigateToURL();
-      await addEmployeePage.addEmployee(data.firstName, data.lastName, id);
-      await expect(addEmployeePage.successToast).toBeVisible();
+      await test.step('Add the employee', async () => {
+        await addEmployeePage.navigateToURL();
+        await addEmployeePage.addEmployee(data.firstName, data.lastName, id);
+        await expect(addEmployeePage.successToast).toBeVisible();
+      });
 
-      await employeeListPage.navigateToURL();
-      await employeeListPage.searchEmployee({ employeeId: id });
-      await expect(employeeListPage.resultRows).toHaveCount(1);
-      await expect(employeeListPage.resultRows.first()).toContainText(data.firstName);
+      await test.step('Find the employee by ID', async () => {
+        await employeeListPage.navigateToURL();
+        await employeeListPage.searchEmployee({ employeeId: id });
+        await expect(employeeListPage.resultRows).toHaveCount(1);
+        await expect(employeeListPage.resultRows.first()).toContainText(data.firstName);
+      });
     });
   }
 
