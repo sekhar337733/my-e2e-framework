@@ -13,6 +13,8 @@ test.describe('PIM Employee List Search', () => {
     // 2. From the currently displayed results, note the Employee Id and name of one row whose Employee Id is not empty.
     let employeeId = '';
     let employeeName = '';
+    let firstName = '';
+    let lastName = '';
 
     const rowCount = await employeeListPage.resultRows.count();
     for (let index = 0; index < rowCount; index += 1) {
@@ -22,8 +24,8 @@ test.describe('PIM Employee List Search', () => {
 
       if (visibleId) {
         employeeId = visibleId;
-        const firstName = (await cells.nth(2).textContent())?.trim() ?? '';
-        const lastName = (await cells.nth(3).textContent())?.trim() ?? '';
+        firstName = (await cells.nth(2).textContent())?.trim() ?? '';
+        lastName = (await cells.nth(3).textContent())?.trim() ?? '';
         employeeName = `${firstName} ${lastName}`.trim();
         break;
       }
@@ -45,7 +47,9 @@ test.describe('PIM Employee List Search', () => {
       expect(returnedId).toContain(employeeId);
 
       if (returnedId === employeeId && employeeName) {
-        await expect(employeeListPage.resultRows.nth(index)).toContainText(employeeName);
+        const returnedCells = employeeListPage.resultRows.nth(index).locator('.oxd-table-cell');
+        await expect(returnedCells.nth(2)).toContainText(firstName);
+        await expect(returnedCells.nth(3)).toContainText(lastName);
       }
     }
   });
