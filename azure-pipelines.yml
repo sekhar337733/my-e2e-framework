@@ -1,0 +1,11 @@
+  reporter: env.ci
+    ? [
+        ['github'],
+        ['html', { open: 'never' }],
+        ['json', { outputFile: 'test-results/results.json' }],
+        ['junit', { outputFile: 'test-results/junit.xml' }],   // ← add this line
+      ]
+    : [
+        ['list'],
+        ['html', { open: 'on-failure' }],
+      ],
